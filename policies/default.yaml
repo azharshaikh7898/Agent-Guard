@@ -1,0 +1,11 @@
+# Default-deny: any tool not listed is blocked.
+tools:
+  search_kb:
+    allow: true
+  read_file:
+    allow: true
+    allowed_roots: ["data/kb", "data/sandbox/public"]
+    deny_name_patterns: [".env*", "*.pem", "id_rsa*"]
+  http_fetch:
+    allow: true
+    allowed_hosts: ["docs.example.com"]
