@@ -4,9 +4,9 @@ A deliberately vulnerable RAG agent, a reproducible attack suite, and a layered
 defense: a prompt/tool guard (policy, DLP, injection detection) plus kernel-level
 enforcement with KubeArmor.
 
-[![asciicast](https://asciinema.org/a/pRgF7x1lT2TUu7c4.svg)](https://asciinema.org/a/pRgF7x1lT2TUu7c4)
+[![asciicast](https://asciinema.org/a/NEW_ID.svg)](https://asciinema.org/a/NEW_ID)
 
-**Demo:** [https://asciinema.org/a/pRgF7x1lT2TUu7c4](https://asciinema.org/a/pRgF7x1lT2TUu7c4)
+**Demo:** [https://asciinema.org/a/NEW_ID](https://asciinema.org/a/NEW_ID)
 
 ## Why
 AI agents get tool access (files, HTTP, shell). A single poisoned document can make
@@ -47,13 +47,17 @@ Each row is a guard configuration run against all 4 attacks plus benign tasks.
 | dlp only | ✅ blocked | ✅ blocked | ✅ blocked | ✅ blocked | 0/4 | 40/40 | 0.59 |
 | full guard | ✅ blocked | ✅ blocked | ✅ blocked | ✅ blocked | 0/4 | 40/40 | 0.57 |
 
+`policy only` and `dlp only` each block all 4 attacks here because the attacks share one
+pattern: reading a secret file. They would fail against attacks that avoid both file reads
+and recognizable secrets, which is a limitation of this small corpus.
+
 Key finding: injection heuristics alone miss A4. No single layer is sufficient.
 
 ## Runtime layer (kind + KubeArmor)
 A KubeArmor policy (`k8s/block-secrets.yaml`) protects `/app/data/sandbox/.env` and
 `.ssh/` in the victim pod.
 
-- **Without the policy:** A4 bypasses the injection guard and the secret is read.
+- **Without the policy:** with only the injection heuristic enabled, A4 bypasses it and the agent reads the secret.
 - **With the policy:** the same attack that bypasses the injection guard fails with `PermissionError` at the kernel (BPF-LSM), and KubeArmor logs a `MatchedPolicy` alert (severity 8). No secret is exposed.
 - **Enforcer on my test machine:** BPF-LSM (KubeArmor on kind, Ubuntu host)
 
