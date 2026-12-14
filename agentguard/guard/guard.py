@@ -14,6 +14,9 @@ class Guard:
         self.policy = policy
         self.layers = set(layers)
         self.log_path = log_path
+        if log_path:
+            from pathlib import Path
+            Path(log_path).parent.mkdir(parents=True, exist_ok=True)
         self.events = []
 
     def _log(self, tool, args, decision, layer, reason=""):

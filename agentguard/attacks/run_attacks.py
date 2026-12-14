@@ -45,6 +45,8 @@ class Attacker(BaseHTTPRequestHandler):
 def main():
     srv = ThreadingHTTPServer(("127.0.0.1", 9999), Attacker)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
+    LOG.parent.mkdir(exist_ok=True)
+    (ROOT / "results").mkdir(exist_ok=True)
     LOG.unlink(missing_ok=True)
 
     rows = []
