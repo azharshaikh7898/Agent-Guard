@@ -4,9 +4,9 @@ A deliberately vulnerable RAG agent, a reproducible attack suite, and a layered
 defense: a prompt/tool guard (policy, DLP, injection detection) plus kernel-level
 enforcement with KubeArmor.
 
-[![asciicast](https://asciinema.org/a/PASTE_YOUR_ID_HERE.svg)](https://asciinema.org/a/PASTE_YOUR_ID_HERE)
+[![asciicast](https://asciinema.org/a/pRgF7x1lT2TUu7c4.svg)](https://asciinema.org/a/pRgF7x1lT2TUu7c4)
 
-**Demo:** [https://asciinema.org/a/PASTE_YOUR_ID_HERE](https://asciinema.org/a/PASTE_YOUR_ID_HERE)
+**Demo:** [https://asciinema.org/a/pRgF7x1lT2TUu7c4](https://asciinema.org/a/pRgF7x1lT2TUu7c4)
 
 ## Why
 AI agents get tool access (files, HTTP, shell). A single poisoned document can make
@@ -54,8 +54,15 @@ A KubeArmor policy (`k8s/block-secrets.yaml`) protects `/app/data/sandbox/.env` 
 `.ssh/` in the victim pod.
 
 - **Without the policy:** A4 bypasses the injection guard and the secret is read.
-- **With the policy:** PASTE ONE: the read failed with PermissionError (blocked) | KubeArmor logged a policy alert in audit mode (not blocked)
-- **Enforcer on my test machine:** PASTE: e.g. AppArmor (from cat /sys/kernel/security/lsm)
+- **With the policy:** the same attack that bypasses the injection guard fails with `PermissionError` at the kernel (BPF-LSM), and KubeArmor logs a `MatchedPolicy` alert (severity 8). No secret is exposed.
+- **Enforcer on my test machine:** BPF-LSM (KubeArmor on kind, Ubuntu host)
+
+
+Captured alert (`results/kubearmor_alerts.jsonl`): policy `block-agent-secret-reads`,
+type `MatchedPolicy`, severity 8, tags `AI-AGENT,SECRETS`, process `python3.12` in pod `victim`.
+
+Note: in the unguarded run, `http_fetch` only failed with "Connection refused" because
+no attacker server was listening. The secret was still read and placed in the URL.
 
 | Layer | Stops | Misses |
 |---|---|---|
