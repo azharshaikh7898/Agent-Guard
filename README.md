@@ -1,5 +1,7 @@
 # AgentGuard: defense-in-depth runtime security for AI agents
 
+[![ci](https://github.com/azharshaikh7898/Agent-Guard/actions/workflows/ci.yml/badge.svg)](https://github.com/azharshaikh7898/Agent-Guard/actions)
+
 A deliberately vulnerable RAG agent, a reproducible attack suite, and a layered
 defense: a prompt/tool guard (policy, DLP, injection detection) plus kernel-level
 enforcement with KubeArmor.
