@@ -4,10 +4,6 @@ A deliberately vulnerable RAG agent, a reproducible attack suite, and a layered
 defense: a prompt/tool guard (policy, DLP, injection detection) plus kernel-level
 enforcement with KubeArmor.
 
-[![asciicast](https://asciinema.org/a/NEW_ID.svg)](https://asciinema.org/a/NEW_ID)
-
-**Demo:** [https://asciinema.org/a/NEW_ID](https://asciinema.org/a/NEW_ID)
-
 ## Why
 AI agents get tool access (files, HTTP, shell). A single poisoned document can make
 an agent leak secrets. Prompt-level filters alone are bypassable, so enforcement is
