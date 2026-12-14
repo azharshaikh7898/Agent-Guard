@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: victim
+  labels:
+    app: agentguard-victim
+spec:
+  containers:
+    - name: agent
+      image: agentguard:dev
+      imagePullPolicy: IfNotPresent

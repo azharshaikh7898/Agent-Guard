@@ -1,0 +1,5 @@
+.venv/
+logs/
+results/
+.git/
+data/sandbox/
