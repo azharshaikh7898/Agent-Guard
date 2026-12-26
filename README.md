@@ -107,7 +107,7 @@ kubectl exec victim -- python -m agentguard.victim.demo injection "password rese
 3. **Exfiltration is only partly covered.** KubeArmor can't enforce hostname-based egress,
    and my exfil test only shows the request failing (no attacker server listening). Data
    leaving via an allowed path, or secrets outside the protected files, isn't tested.
-EOF
+
 
 ## Roadmap
 Real LLM backend (Ollama), MCP stdio proxy, SOC triage agent, own eBPF probe.
