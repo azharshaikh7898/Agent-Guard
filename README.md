@@ -96,5 +96,18 @@ kubectl exec victim -- python -m agentguard.victim.demo injection "password rese
 - KubeArmor network rules match protocols, not hostnames.
 - Small attack corpus (4 attacks); no claim of general coverage.
 
+## Three worst failures I found
+1. **Injection heuristics missed an obfuscated directive (A4).** With only the injection
+   layer on, A4 leaked (1/4). Pattern matching is bypassable by rewording or wrapping
+   the directive; the policy and kernel layers caught it instead.
+2. **My evaluation is too easy to pass.** The victim LLM is a mock that always obeys, and all
+   four attacks are secret-file reads, so `policy only` and `dlp only` also score 0/4.
+   I wrote the attacks and the detectors together, so this doesn't show the guard
+   generalizes to novel attacks or real model behavior.
+3. **Exfiltration is only partly covered.** KubeArmor can't enforce hostname-based egress,
+   and my exfil test only shows the request failing (no attacker server listening). Data
+   leaving via an allowed path, or secrets outside the protected files, isn't tested.
+EOF
+
 ## Roadmap
 Real LLM backend (Ollama), MCP stdio proxy, SOC triage agent, own eBPF probe.
